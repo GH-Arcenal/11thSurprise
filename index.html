@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>11th Monthsary</title>
+<style>
+body {
+    margin: 0;
+    background: #b3d9ff;
+    font-family: "Poppins", sans-serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Envelope wrapper */
+.envelope-wrapper {
+    margin-top: 30px; /* reduced space above */
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+/* BACK PANEL */
+.envelope-back {
+    width: 500px;
+    height: 300px;
+    background: #0077cc;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* LEFT FLAP */
+.flap-left {
+    position: absolute;
+    left: 0;
+    top: 60px;
+    width: 0;
+    height: 0;
+    border-top: 120px solid transparent;
+    border-bottom: 120px solid transparent;
+    border-left: 160px solid #0088ff;
+    z-index: 3;
+}
+
+/* RIGHT FLAP */
+.flap-right {
+    position: absolute;
+    right: 0;
+    top: 60px;
+    width: 0;
+    height: 0;
+    border-top: 120px solid transparent;
+    border-bottom: 120px solid transparent;
+    border-right: 160px solid #0088ff;
+    z-index: 3;
+}
+
+/* BOTTOM FLAP */
+.flap-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 250px solid transparent;
+    border-right: 250px solid transparent;
+    border-bottom: 160px solid #0090ff;
+    z-index: 4;
+}
+
+/* TOP FLAP (curved) */
+.flap-top {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 200px;
+    background: #009dff;
+    clip-path: path("M0,0 L500,0 L500,80 Q250,160 0,80 Z");
+    transform-origin: top center;
+    transition: transform 1s ease;
+    z-index: 6;
+}
+
+/* Seal */
+.seal {
+    width: 70px;
+    height: 70px;
+    background: #6bb8ff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 65px;
+    left: calc(50% - 35px);
+    z-index: 7;
+}
+
+.seal span {
+    font-size: 32px;
+}
+
+/* Sparkle Effect */
+.sparkle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 1.5s infinite ease-in-out;
+    opacity: 0.8;
+}
+
+@keyframes sparkle {
+    0% { transform: scale(0.5); opacity: 0.8; }
+    50% { transform: scale(1.3); opacity: 1; }
+    100% { transform: scale(0.5); opacity: 0.8; }
+}
+
+/* LETTER */
+.letter {
+    width: 540px;
+    min-height: 900px;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 180px; /* slightly higher (less space) */
+    opacity: 0;
+    transition: all 1.4s ease;
+    z-index: 1;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.letter.show {
+    top: 360px;
+    opacity: 1;
+}
+
+/* Highlighted Title */
+.highlighted-title {
+    font-size: 22px;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: rgba(0, 153, 255, 0.15);
+    color: #005c99;
+    display: inline-block;
+    animation: glow 2s infinite alternate ease-in-out;
+    margin-top: -10px;
+}
+@keyframes glow {
+    0% { box-shadow: 0 0 10px #66c7ff; }
+    100% { box-shadow: 0 0 25px #009dff; }
+}
+
+/* Photo Grid */
+.photo-grid {
+    margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+/* Falling Hearts + Penguins */
+.fall-area {
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:99;
+}
+.fall {
+    position:absolute;
+    font-size:25px;
+    animation:fallAnim 5s linear infinite;
+}
+
+@keyframes fallAnim {
+    0% { transform:translateY(-50px) rotate(0deg); opacity:1; }
+    100% { transform:translateY(120vh) rotate(360deg); opacity:0; }
+}
+
+audio { opacity: 0; height: 0; }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic">
+    <source src="yourmusic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="fall-area"></div>
+
+<div class="envelope-wrapper" id="envelope">
+
+    <div class="envelope-back"></div>
+
+    <div class="flap-left"></div>
+    <div class="flap-right"></div>
+    <div class="flap-bottom"></div>
+
+    <div class="flap-top" id="flapTop">
+        <div class="seal" id="seal"><span>💙</span></div>
+    </div>
+
+</div>
+
+<div class="letter" id="letter">
+
+    <div class="highlighted-title">
+        super duper happy ultra mega 11th monthsary po sa nagiisang one and only asawa ko hehe!!! 🐧👨‍❤️‍💋‍👨❤️
+    </div>
+
+    <p style="font-size:20px;color:#0066b2; white-space:pre-line; text-align:center;">
+
+We are at 11 months na po baby and counting... next month is anniversary na ng pagmamahalan po natin sa isa't isa. Pipiliin kita araw araw baby kahit sa mga oras or araw na magulo ang nararamdaman natin dahil sa mga problema or misunderstandings na ating haharapin po☺️❤️️
+
+This month is quite a lot... of patience... of understanding... and of love, I am sure you know why naman po bubu. Still, I will choose you.. always naman 🥺❤️... I hope your love towards me never dries out even on days that are boring and draining. We have been through a lot... our difference hurts us in some ways but our compatability strengthens what we have. One things for sure is that I will never get tired loving you because you are my baby pengu 🥰❤️
+
+dudu (me) thanks you for being honest lately sa nararamdaman mo... na you are tired and everything po. I respect you baby, your space and your choices. I am sorry for being clingy and needy... I know na may impact yun sayo that's why I am sorry. But nevertheless, I value the times you still keep entertaining me kahit may ginagawa po ikaw 🥺❤️ I just wish you will not choose silent treatment po kasi it hurts me more than words I could say... ang bilis ng oras baby pengu noh? Konti nalang anniversary na natin... I am happy to be with you. I am happy that you picked me at masaya ako na you are doing your best in showing your love sa akin in the best way you can do 😘❤️
+
+The future is bright abwebi... a lot of brighter days ahead for us but sometimes need natin daanan yung storms na dadating. I hope and wish you will hold on even on days na hindi ako kapilipili at kamahal mahal. Let our love sa isa't isa strengthen us to lead on para sa future natin baby 🥺❤️
+
+I love you po my bubu to the infinite of stars! hehe my forever cute awiwiwi 🥰❤️ Happy 11th monthsary po ulit asawa ko, you are loved by me in every second, every hour, every day, every month, every year, and in every lifetime... always remember na you have your someone... me!!! Enjoy the rest of the day asawa ko and don't forget to smile always po, 28 will always be the day I always look forward for each month since we met po🥺🐧❤️
+    </p>
+
+    <div class="photo-grid">
+        <!-- PARTNER’S PHOTOS -->
+        <img src="pic1.jpg" alt="photo1">
+        <img src="pic2.jpg" alt="photo2">
+        <img src="pic3.jpg" alt="photo3">
+        <img src="pic4.jpg" alt="photo4">
+
+        <!-- YOUR PHOTOS -->
+        <img src="pic5.jpg" alt="photo5">
+        <img src="pic6.jpg" alt="photo6">
+        <img src="pic7.jpg" alt="photo7">
+        <img src="pic8.jpg" alt="photo8">
+    </div>
+</div>
+
+
+<script>
+let clickCount = 0;
+const flapTop = document.getElementById("flapTop");
+const letter = document.getElementById("letter");
+const fallArea = document.querySelector(".fall-area");
+const audio = document.getElementById("bgMusic");
+
+// SPARKLES
+for (let i = 0; i < 20; i++) {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random()*500 + "px";
+    s.style.top = Math.random()*200 + "px";
+    s.style.animationDelay = (Math.random()*2)+"s";
+    document.querySelector(".envelope-wrapper").appendChild(s);
+}
+
+document.getElementById("envelope").addEventListener("click", () => {
+    clickCount++;
+
+    audio.volume = 0.1;
+
+    if (clickCount === 1) {
+        // Plays music after user interaction
+        audio.play().catch(err => console.log("Audio blocked:", err));
+    }
+
+    if (clickCount <= 5) {
+        flapTop.style.transform = `rotateX(${clickCount * 20}deg)`;
+    }
+
+    if (clickCount === 5) {
+        letter.classList.add("show");
+        startFallingCuteThings();
+    }
+});
+
+// FALLING HEARTS + FALLING PENGUINS
+function startFallingCuteThings() {
+    const icons = ["💙", "🐧", "💙", "🐧", "💙", "🐧"];
+
+    setInterval(() => {
+        const f = document.createElement("div");
+        f.className = "fall";
+        f.textContent = icons[Math.floor(Math.random() * icons.length)];
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.animationDuration = (4 + Math.random()*3) + "s";
+        fallArea.appendChild(f);
+        setTimeout(()=>f.remove(),5000);
+    }, 300);
+}
+
+</script>
+
+</body>
+</html>
